@@ -1,30 +1,41 @@
-# Leonida tracker
+# Leonida — трофеи и открытия
 
-Published at https://maksimlubnin.ru/gta6-trophies/. The legacy trophy IDs and
-`leonida-trophies-v1` object remain unchanged. Discovery IDs start with `find-`;
-JSON export/import includes both kinds. External maps have independent saves.
+[Live tracker](https://maksimlubnin.ru/gta6-trophies/). The legacy trophy IDs and
+`leonida-trophies-v1` object remain unchanged. Discovery IDs start with `find-`,
+news IDs with `news-`. JSON export/import includes both. External map saves
+are independent. Each card has its own checkbox, location and inline hint.
+Spoiler hints stay hidden until individually or globally revealed; entries
+are included in category counts regardless. Selected videos use verified
+YouTube embeds loaded only on a tap.
 
-Catalog entries are manually curated from published walkthroughs, not tested in
-game. Spoilers are excluded by default in Discoveries; legacy trophies retain
-their original descriptions. The guide links lead to source maps and photos
-rather than copying copyrighted screenshots. Unverified older video IDs aren't
-rendered. Add a stable ID, Russian description, location, source and spoiler flag
-to catalog.js. Never rename old IDs.
+## Catalog review
+`catalog.js` retains historical stable IDs; `expanded.js` contains new,
+manually curated entries. These are facts and original Russian summaries
+from published guides and map contributors, not verified in-game. Each new
+entry is an eight-element array: stable ID, Russian title, original name,
+category, location, short original Russian guidance, HTTPS source URL, spoiler
+flag. Never rename IDs. Avoid copying third-party authored text or imagery.
+Mark uncertain details as such; source-reported claims are not official.
 
-## Update queue
-The Actions workflow reads the publisher-provided PowerPyx RSS feed once daily
-or manually. It only retains title, source link and dates, filters GTA VI posts,
-deduplicates canonical URLs and uploads a private-to-workflow-review artifact
-(subject to repository visibility). It restores the last successful artifact.
-No workflow can write to the published site. Download the JSON, check the article
-and preferably an independent source, translate, then manually add vetted cards.
-If the artifact expires, the committed snapshot is the fallback.
+## Automatic news and verified updates
+The GitHub Actions workflow checks publisher-provided **PowerPyx, PC Gamer,
+GamesRadar RSS** once a day, subject to robots rules. Failed feeds are skipped
+unless all fail. It saves only relevant article headline, link and dates;
+deduplicates by canonical URL; never parses article bodies, maps or video.
+New items go to the JSON in the dedicated `gta6-updates` branch and are loaded
+by the **Новое** tab directly from GitHub. They remain explicitly unverified.
+The workflow can only intentionally commit the proposal file, never catalog
+or site HTML; the site falls back to the committed local JSON snapshot when
+offline. Artifacts are also available in Actions.
 
-Optional automatic draft translation: configure repository Settings → Secrets
-and variables → Actions → New repository secret named `DEEPL_API_KEY`.
-The collector sends only pending headlines to DeepL's documented text translation
-API, at most 25 at a time. Keys ending in :fx use the API Free endpoint; others use
-the Pro endpoint. Without a key (or on API failure), collection continues in English.
-Translations are drafts, never auto-published. Check your plan and usage limits.
+Optional draft translation: set a repository Actions secret named
+`DEEPL_API_KEY` (DeepL API Free or Pro). Per run at most 25 untranslated
+headlines are sent; on absence/failure, original headlines remain visible.
+Never publish machine-translated claims as verified instructions.
 
-Run locally: `python3 gta6-trophies/tools/collect.py` from repository root.
+Adding verified entries: cross-check recent materials against independent
+sources, write short original guidance, preserve stable IDs and progress,
+test and push only tracker changes. No unverified proposal is automatically
+promoted into the catalog.
+
+Local collector: `python3 gta6-trophies/tools/collect.py`.

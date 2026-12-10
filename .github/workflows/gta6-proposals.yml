@@ -4,8 +4,7 @@ on:
     - cron: '37 7 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
-  actions: read
+  contents: write
 concurrency:
   group: gta6-proposals
   cancel-in-progress: false
@@ -14,17 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Restore previous proposal queue
-        env:
-          GH_TOKEN: ${{ github.token }}
+        with:
+          ref: main
+      - name: Read prior queue
         run: |
-          run_id=$(gh run list --workflow gta6-proposals.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$run_id" ]; then
-            gh run download "$run_id" -n gta6-proposals -D gta6-trophies || echo "Previous artifact unavailable; using committed snapshot"
-          fi
+          git fetch origin gta6-updates
+          git show FETCH_HEAD:gta6-trophies/proposals.json > gta6-trophies/proposals.json
       - run: python3 gta6-trophies/tools/collect.py
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+      - name: Publish only unreviewed queue on dedicated branch
+        run: |
+          cp gta6-trophies/proposals.json /tmp/gta6-proposals.json
+          git worktree add --detach /tmp/gta6-updates FETCH_HEAD
+          cd /tmp/gta6-updates
+          cp /tmp/gta6-proposals.json gta6-trophies/proposals.json
+          git add -- gta6-trophies/proposals.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GTA VI unreviewed RSS queue'
+          git push origin HEAD:refs/heads/gta6-updates
       - uses: actions/upload-artifact@v4
         with:
           name: gta6-proposals
