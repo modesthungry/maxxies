@@ -20,9 +20,11 @@ jobs:
         run: |
           run_id=$(gh run list --workflow gta6-proposals.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -n "$run_id" ]; then
-            gh run download "$run_id" -n gta6-proposals -D gta6-trophies
+            gh run download "$run_id" -n gta6-proposals -D gta6-trophies || echo "Previous artifact unavailable; using committed snapshot"
           fi
       - run: python3 gta6-trophies/tools/collect.py
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: gta6-proposals

@@ -2,7 +2,6 @@
 // Stable IDs: never rename. Sources are deep links to published guides, not copied media.
 const PP='https://www.powerpyx.com/gta-6-';
 const GT='https://www.gtabase.com/gta-6/map/?feature=';
-const base='https://www.powerpyx.com/gta-6-grand-theft-auto-vi-wiki-strategy-guide/';
 const catalog=[
  ['ufo','НЛО','UFO','Пасхалки','Kelly County · Starlet Motel','После 02:00 отправься один на дорогу к северо-западу от мотеля. Ищи автомобиль с мигающими огнями; если его нет, вернись позднее. Встреча случайна.',PP+'ufo-aliens-easter-egg-location/',true],
  ['bigfoot','Снежный человек','Skunk Ape / Bigfoot','Пасхалки','Hamlet','Исследуй дорогу южнее Hamlet. Отдельная встреча связана с серией заданий Кирка. Подробности и развилки — в гайде.',PP+'bigfoot-sasquatch-easter-egg-location/',true],
@@ -13,7 +12,7 @@ const catalog=[
  ['ahol-blista','Dinka Ahol Blista','Ahol Blista','Редкий транспорт','Salton','Награда за завершение коллекции уличного искусства Ahol.',GT+'standout-vehicle',false],
  ['vanessa','Розовый Growler Ванессы','Vanessa’s Growler','Редкий транспорт','Rockridge','Отдельный гараж с особым Growler. Проверь маркер и условия у владельца карты.',GT+'standout-vehicle',true],
  ['brian','Пистолет Брайана','Brian’s 1922','Редкое оружие','Hamlet','Уникальный игровой предмет находится в гараже рядом с исходной машиной Джейсона. Открой соответствующий маркер.',GT+'unique-weapon',false],
- ['island-ff','Оружие островного охотника','Island Poacher FF-50','Редкое оружие','Hyde Island','Награда за завершение секретной встречи на острове. Подробности скрыты до открытия карты.',GT+'unique-weapon',true],
+ ['island-ff','Оружие островного охотника','Island Poacher FF-50','Редкое оружие','Hyde Island','Награда за завершение секретной встречи на острове. Подробности скрыты до открытия карты.',PP+'hyde-island-kidnapping-easter-egg/',true],
  ['unique-weapons','Карта уникального оружия','Unique weapons','Карты','Вся Леонида','Найди желаемый вариант по названию и открой его карту; способы получения различаются.',GT+'unique-weapon',false],
  ['standout','Карта особого транспорта','Standout vehicles','Карты','Вся Леонида','Используй категорию Standout Vehicles; не путай с обычными моделями. Отметки внешней карты независимы от этого трекера.',GT+'standout-vehicle',false],
  ['map','Карта Леониды','Interactive map','Карты','Вся Леонида','Ищи точки по категориям, приближай нужный объект. Сторонняя база, обновляется авторами.', 'https://www.gtabase.com/gta-6/map/',false],
@@ -32,6 +31,7 @@ const catalog=[
  ['piano','Пианино на острове','Desert Island Piano','Секреты','Shoeless Keys · Mariana County','Отсканируй необычный объект WAiNK; точка и снимок в разделе Curiosities.',PP+'all-curiosities-scan-locations/',false],
  ['spaceship-house','Дом-космолёт','Spaceship House','Секреты','Ambrosia · Kelly County','Найди необычное здание и добавь его в WAiNK.',PP+'all-curiosities-scan-locations/',false],
  ['pet-cemetery','Кладбище животных','Pet Cemetery','Секреты','Grayson · Lummox County','Найди объект Curiosities; дополнительная загадка связана с ним, смотри раздел гайда.',PP+'all-curiosities-scan-locations/',true],
+ ['hyde','Испытание на Hyde Island','Hyde Island encounter','Необычные события','Lummox County · Hyde Island','Доступно обоим героям в любой главе. Доберись до острова на лодке и исследуй берег; альтернативный случайный триггер есть в Vice City. После испытания забери вещи и награду из лодки. Если не удалось, вернись на остров.',PP+'hyde-island-kidnapping-easter-egg/',true],
  ['buildings','Доступные интерьеры','Enterable buildings','Необычные события','Вся Леонида','Ищи отмеченные на карте доступные здания. IGN демонстрирует принцип в коротком видео.','https://www.youtube.com/watch?v=9RZBz0w7gvw',false],
  ['official','Официальные материалы','Launch media','Карты','Леонида','Официальные скриншоты, видео и материалы Rockstar, без пользовательских теорий.','https://www.rockstargames.com/VI',false],
 ];

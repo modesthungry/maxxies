@@ -20,9 +20,11 @@ No workflow can write to the published site. Download the JSON, check the articl
 and preferably an independent source, translate, then manually add vetted cards.
 If the artifact expires, the committed snapshot is the fallback.
 
-Translation is manual in this version. No paid API key required. For automated
-draft translation use a separate workflow with a configured GitHub Actions
-secret (e.g. OPENAI_API_KEY), never expose it in HTML or JSON. Treat translated
-titles as unverified drafts and preserve the original; do not auto-publish.
+Optional automatic draft translation: configure repository Settings → Secrets
+and variables → Actions → New repository secret named `DEEPL_API_KEY`.
+The collector sends only pending headlines to DeepL's documented text translation
+API, at most 25 at a time. Keys ending in :fx use the API Free endpoint; others use
+the Pro endpoint. Without a key (or on API failure), collection continues in English.
+Translations are drafts, never auto-published. Check your plan and usage limits.
 
 Run locally: `python3 gta6-trophies/tools/collect.py` from repository root.
