@@ -39,3 +39,18 @@ test and push only tracker changes. No unverified proposal is automatically
 promoted into the catalog.
 
 Local collector: `python3 gta6-trophies/tools/collect.py`.
+
+## Autonomous no-key mode
+Every scheduled run also builds `auto-catalog.json` on the data branch.
+The page loads it independently of Pages redeployment. A dedicated PowerPyx
+collectible-set guide is enough to create a set card without guessing its
+location or instructions. A secret requires matching specific subject
+headlines from PowerPyx and a second approved publisher; speculative wording
+is rejected. Both links are provided; these are source-backed titles, not
+in-game verified walkthroughs. Other reports remain in News.
+Russian headlines use deterministic mappings, then optional Gemini API
+(`GEMINI_API_KEY`, model gemini-3.5-flash-lite), then Argos Translate en→ru
+on the runner if available. None of these translations is official localization.
+Model names remain original. Trophy names have been matched to the public
+PSN Russian trophy list (Exophase); place names use the Russian BattlePass
+glossary. Full official localization for every unique object is unavailable.

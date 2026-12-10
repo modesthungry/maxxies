@@ -19,23 +19,40 @@ jobs:
         run: |
           git fetch origin gta6-updates
           git show FETCH_HEAD:gta6-trophies/proposals.json > gta6-trophies/proposals.json
+          git show FETCH_HEAD:gta6-trophies/auto-catalog.json > gta6-trophies/auto-catalog.json || echo "[]" > gta6-trophies/auto-catalog.json
       - run: python3 gta6-trophies/tools/collect.py
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
-      - name: Publish only unreviewed queue on dedicated branch
+      - name: Translate and build narrowly validated catalog
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 gta6-trophies/tools/autonomous.py
+      - name: Translate remaining headlines offline (no API key)
+        continue-on-error: true
+        run: |
+          if python3 -c 'import json,sys;sys.exit(0 if any(not x.get("title_ru") for x in json.load(open("gta6-trophies/proposals.json"))) else 1)'; then
+            python3 -m venv /tmp/leonida-translate
+            /tmp/leonida-translate/bin/pip install argostranslate==1.11.0
+            /tmp/leonida-translate/bin/python gta6-trophies/tools/autonomous.py
+          fi
+      - name: Publish data only on dedicated branch
         run: |
           cp gta6-trophies/proposals.json /tmp/gta6-proposals.json
+          cp gta6-trophies/auto-catalog.json /tmp/gta6-auto-catalog.json
           git worktree add --detach /tmp/gta6-updates FETCH_HEAD
           cd /tmp/gta6-updates
           cp /tmp/gta6-proposals.json gta6-trophies/proposals.json
-          git add -- gta6-trophies/proposals.json
+          cp /tmp/gta6-auto-catalog.json gta6-trophies/auto-catalog.json
+          git add -- gta6-trophies/proposals.json gta6-trophies/auto-catalog.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update GTA VI unreviewed RSS queue'
+          git commit -m 'Update GTA VI cloud catalog and RSS queue'
           git push origin HEAD:refs/heads/gta6-updates
       - uses: actions/upload-artifact@v4
         with:
           name: gta6-proposals
-          path: gta6-trophies/proposals.json
+          path: |
+            gta6-trophies/proposals.json
+            gta6-trophies/auto-catalog.json
           retention-days: 90
