@@ -1309,5 +1309,31 @@ const expandedCatalog = [
     "По опубликованным сообщениям игроков, случайное событие с протестующими и грузовиком. Можно изучить медведя. Точное время и повторяемость не установлены.",
     "https://www.taishgaming.com/guides/gta-6-easter-eggs-found-first-24-hours",
     true
+  ],
+  [
+    "cellerica-shamal",
+    "Частный самолёт Buckingham Cellerica Shamal",
+    "Buckingham Cellerica Shamal",
+    "Редкий транспорт",
+    "Севернее Белвилла",
+    "В третьей главе за Лусию закончи цепочку заданий Энди, включая финал Puff Puff Pass. Осмотри частную взлётную полосу севернее Белвилла: самолёт стоит снаружи ангара на северном конце полосы.",
+    "https://www.gtaboom.com/gta-6-cellerica-shamal-location-37d5/",
+    true,
+    "11.12.2026",
+    null,
+    "https://alcasthq.com/gta-6-private-jet/"
+  ],
+  [
+    "lovers-lookout",
+    "Колодец желаний и арка влюблённых",
+    "Lovers Lookout",
+    "Секреты",
+    "Юго-запад парка «Гора Калага»",
+    "Найди лесную тропу с лентами у шоссе недалеко от границы округа Келли. У каменного колодца можно бросить монету. Продолжи до обрыва и отсканируй деревянную арку с сердцем через WAiNK: находка появится среди необычных объектов.",
+    "https://gta6bugs.com/easter-eggs/lovers-lookout-wishing-well",
+    false,
+    "11.12.2026",
+    null,
+    "https://gtalab.site/articles/gta-6-lovers-lookout-wishing-well-heart-arch/"
   ]
 ];
