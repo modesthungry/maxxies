@@ -1335,5 +1335,18 @@ const expandedCatalog = [
     "11.12.2026",
     null,
     "https://gtalab.site/articles/gta-6-lovers-lookout-wishing-well-heart-arch/"
+  ],
+  [
+    "buckingham-windsor-drop",
+    "Кабриолет Buckingham Windsor Drop",
+    "Buckingham Windsor Drop",
+    "Редкий транспорт",
+    "Запад острова Старфиш",
+    "Для списка Рэнди в третьей главе ищи особняк у западного края острова. Машина стоит в гараже справа от подъездной дорожки. На карте дом выделен тёмно-синим цветом.",
+    "https://www.pcgamer.com/games/grand-theft-auto/gta-6-buckingham-windsor-drop-location/",
+    true,
+    "12.12.2026",
+    null,
+    "https://www.videogameschronicle.com/guide/gta-6-buckingham-windsor-drop-vehicle-location/"
   ]
 ];
